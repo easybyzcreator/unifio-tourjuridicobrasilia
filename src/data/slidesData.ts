@@ -1,14 +1,14 @@
-import { SlideItem } from '../types';
+import { SlideItem } from '../types.ts';
 
 export const SLIDES_DATA: SlideItem[] = [
   {
     id: 1,
     title: 'Tour Jurídico em Brasília',
     subtitle: 'Imersão acadêmica e institucional para estudantes de Direito.',
-    badge: 'a definir • 4 dias / 3 noites',
+    badge: '12 a 15 de setembro',
     category: 'Abertura',
     type: 'cover',
-    notes: 'Apresentar o Tour Jurídico em Brasília: data a definir (4 dias / 3 noites) de imersão prática nos órgãos centrais da República.'
+    notes: 'Apresentar o Tour Jurídico em Brasília: 12 a 15 de setembro de imersão prática nos órgãos centrais da República.'
   },
   {
     id: 2,
@@ -55,7 +55,7 @@ export const SLIDES_DATA: SlideItem[] = [
       'Visita guiada e Sessão do TSE - Tribunal Superior Eleitoral',
       'Brasília para além dos edifícios do poder, com Memorial JK, Catedral Metropolitana e Vila Planalto'
     ],
-    notes: 'Passar pelos 6 pilares de vivência: Congresso, Itamaraty, Sessão STF, OAB, TSE e Cultura/História com Memorial JK.'
+    notes: 'Passar pelos 6 pilares de vivência: Congresso Nacional, Itamaraty e Instituto Rio Branco, Pleno do STF, OAB, TSE e marcos históricos/culturais de Brasília.'
   },
   {
     id: 6,
@@ -74,7 +74,7 @@ export const SLIDES_DATA: SlideItem[] = [
     title: 'Visão geral da viagem',
     category: 'Roteiro Geral',
     type: 'overview_days',
-    notes: 'Apresentar a linha do tempo sintética dos dias (4 dias / 3 noites).'
+    notes: 'Apresentar a linha do tempo sintética dos dias.'
   },
   {
     id: 8,
@@ -93,7 +93,7 @@ export const SLIDES_DATA: SlideItem[] = [
       'Refeição por delivery no hotel',
       'Autonomia para sair, jantar e retornar por conta própria'
     ],
-    notes: 'Detalhes do Dia 1: Almoço no Taioba, visita guiada ao Congresso Nacional e check-in no Bay Park Flat Hotel.'
+    notes: 'Detalhes do Dia 1: Praça dos Três Poderes, Panteão dos Heróis da Nação, almoço no Restaurante Taioba, Congresso Nacional e acomodação no Bay Park Flat Hotel.'
   },
   {
     id: 9,
@@ -113,7 +113,7 @@ export const SLIDES_DATA: SlideItem[] = [
       'Refeição por delivery no hotel',
       'Autonomia para sair, jantar e retornar por conta própria'
     ],
-    notes: 'Detalhes do Dia 2: Palácio Itamaraty, almoço no SENAC Anexo IV, Instituto Rio Branco, Memorial JK e Tribunal Superior Eleitoral (TSE).'
+    notes: 'Detalhes do Dia 2: Palácio Itamaraty, almoço no SENAC, Instituto Rio Branco, Memorial JK e TSE.'
   },
   {
     id: 10,
@@ -128,7 +128,7 @@ export const SLIDES_DATA: SlideItem[] = [
       'Acompanhamento de reunião do pleno do STF - Supremo Tribunal Federal, permitindo observar ritos, linguagem e funcionamento da mais alta Corte do país'
     ],
     options: [],
-    notes: 'Detalhes do Dia 3: Catedral, Conselho Federal da OAB, Tia Zélia na Vila Planalto, reunião do pleno do STF e encerramento.'
+    notes: 'Detalhes do Dia 3: Catedral Metropolitana, Conselho Federal da OAB, almoço no Restaurante Tia Zélia na Vila Planalto e reunião do pleno do STF.'
   },
   {
     id: 11,
@@ -151,7 +151,7 @@ export const SLIDES_DATA: SlideItem[] = [
       'Jantar nos dias 1 e 2',
       'Despesas pessoais e com alimentação durante o traslado ida e volta de ônibus'
     ],
-    notes: 'Pacote completo: traslado ida e volta Ourinhos x Brasília, hotel, café da manhã nos dias 2, 3 e 4, almoços, transporte executivo em Brasília, seguro e guias cadastrados.'
+    notes: 'Pacote completo: traslado ida e volta Ourinhos x Brasília x Ourinhos, hotel, café da manhã nos dias 2, 3 e 4, almoço nos dias 1, 2 e 3, transporte em Brasília em ônibus rodoviário, seguro e guias cadastrados.'
   },
   {
     id: 12,
@@ -191,14 +191,14 @@ export const SLIDES_DATA: SlideItem[] = [
     title: 'INVESTIMENTO e condições de adesão',
     category: 'Investimento',
     type: 'investment',
-    notes: 'Período de adesão: a definir. Taxa de inscrição R$ 150 à vista no Pix. Valor individual de ÔNIBUS: 12x R$ 287,00 (4 dias / 3 noites / 3 dias de atividades).'
+    notes: 'Período de adesão: a definir. Taxa de inscrição R$ 150 à vista no Pix. Investimento de ônibus (4 dias / 3 noites / 3 dias de atividades): 12x R$ 287,00.'
   },
   {
     id: 16,
     title: 'Como fazer sua reserva',
     category: 'Passo a Passo Reserva',
     type: 'reservation_steps',
-    notes: 'Etapas da reserva: Taxa R$ 150 após reunião (30 interessados). Encerramento das vagas. Limite máximo de 58 participantes.'
+    notes: 'Etapas da reserva: Taxa R$ 150 após reunião (mínimo de 30 interessados). Data da viagem: 12 a 15 de setembro (4 dias / 3 noites). Limite máximo de 58 participantes.'
   },
   {
     id: 17,
@@ -207,12 +207,10 @@ export const SLIDES_DATA: SlideItem[] = [
     category: 'Pagamento Saldo',
     type: 'payment_code',
     content: [
-      'você receberá um código referente ao número da viagem',
-      'acesse o site www.universoludico.com.br',
-      'entre na área do aluno e insira o código.',
-      'siga as etapas até concluir a compra de forma fácil e segura!'
+      'você receberá uma mensagem com um link',
+      'Acesse o link, siga as etapas e faça sua inscrição completa e pagamento.'
     ],
-    notes: 'Passo a passo para pagar o saldo da viagem em até 12x no cartão de crédito. Código da Viagem XXXXXX. Atenção! Todo o processo de inscrição precisa ser feito em até 24h após o pagamento da taxa de reserva.'
+    notes: 'Passo a passo para pagar o saldo da viagem em até 12x no cartão de crédito através do link enviado por mensagem. Atenção! Todo o processo de inscrição precisa ser feito em até 24h após o pagamento da taxa de reserva.'
   },
   {
     id: 18,

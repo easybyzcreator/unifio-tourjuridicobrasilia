@@ -23,6 +23,7 @@ export interface SlideItem {
     | 'team_contact';
   badge?: string;
   dayNumber?: string;
+  dayLabel?: string;
   content?: string[];
   bullets?: string[];
   options?: string[];

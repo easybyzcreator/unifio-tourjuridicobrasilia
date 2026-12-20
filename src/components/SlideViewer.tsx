@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { SlideItem } from '../types';
-import { UniversoLudicoLogo, PatiTourLogo, BrazilPinIcon } from './Logos';
+import { SlideItem } from '../types.ts';
+import { UniversoLudicoLogo, PatiTourLogo, BrazilPinIcon } from './Logos.tsx';
 import { 
   Bus, 
   Calendar, 
@@ -70,7 +70,7 @@ export const SlideViewer: React.FC<SlideViewerProps> = ({ slide, onCopyCode, isC
   };
 
   return (
-    <div ref={containerRef} className="relative w-full h-full md:aspect-video bg-white overflow-y-auto md:overflow-hidden shadow-2xl rounded-2xl sm:rounded-3xl border border-slate-200 select-none flex flex-col justify-between scrollbar-thin">
+    <div ref={containerRef} className="relative w-full h-full md:aspect-video bg-white overflow-y-auto md:overflow-hidden shadow-2xl rounded-2xl sm:rounded-3xl border border-slate-200 select-none flex flex-col justify-between scrollbar-thin print:aspect-video print:overflow-hidden print:border-none print:shadow-none print:rounded-none print:h-full print:w-full">
       {/* Hidden File Input for video loading */}
       <input 
         type="file" 
@@ -158,62 +158,68 @@ function renderSlideContent(
     // SLIDE 1: CAPA
     case 'cover':
       return (
-        <div className="relative w-full h-full bg-[#120a02] text-white p-5 sm:p-8 md:p-12 flex flex-col justify-between overflow-hidden">
-          {/* Background Brasília Monument with reduced orange overlay so the photo stands out crisply */}
-          <div className="absolute inset-0 z-0">
-            <img 
-              src="https://i.ibb.co/96zqmSG/bsb.png" 
-              alt="Brasília" 
-              referrerPolicy="no-referrer"
-              className="w-full h-full object-cover object-center opacity-85" 
-            />
-            {/* Lighter, softer warm tint to reveal the background photo */}
-            <div className="absolute inset-0 bg-linear-to-r from-[#f59532]/45 via-[#f59532]/30 to-[#083904]/40 backdrop-brightness-95"></div>
-            <div className="absolute inset-0 bg-black/15"></div>
-          </div>
-          <div className="absolute -right-20 -bottom-20 w-96 h-96 bg-[#083904]/30 rounded-full blur-3xl pointer-events-none z-0"></div>
+        <div className="relative w-full h-full bg-slate-50 text-slate-900 p-4 sm:p-6 md:p-8 flex flex-col justify-between overflow-hidden">
+          {/* Subtle fumê / soft warm gradient effect positioned UNDERNEATH the image */}
+          <div className="absolute inset-0 z-0 bg-linear-to-br from-amber-50/90 via-emerald-50/50 to-slate-100" />
+          <div className="absolute inset-0 z-1 bg-linear-to-r from-[#083904]/15 via-[#083904]/5 to-amber-500/15 pointer-events-none" />
 
-          {/* Top Tag */}
-          <div className="relative z-10 flex flex-wrap items-center justify-between gap-2">
-            <div className="bg-[#083904] text-white font-bold px-3.5 sm:px-5 py-2 rounded-xl sm:rounded-2xl shadow-lg flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3 border border-emerald-600/40">
-              <div className="flex items-center gap-1.5 sm:gap-2">
-                <span className="text-[10px] sm:text-xs uppercase tracking-wider font-extrabold text-[#f59532]">DATA DA VIAGEM:</span>
-                <span className="text-xs sm:text-base md:text-lg font-black text-white">a definir</span>
-              </div>
-              <span className="hidden sm:inline text-emerald-500 font-bold">•</span>
-              <span className="text-[11px] sm:text-sm md:text-base font-black text-amber-300">4 dias / 3 noites</span>
+          {/* MOBILE ONLY: Unclipped Jornada Jurídica logo */}
+          <div className="sm:hidden absolute inset-0 z-10 flex items-center justify-center pointer-events-none overflow-hidden px-1">
+            <div className="relative w-full aspect-square -translate-y-6">
+              <img 
+                src="https://raw.githubusercontent.com/easybyzcreator/imagens/cec06ab3f042f632d43c9b429d4382d5fc41a5d9/jornada%20brasilia%20fundo%20transp.png" 
+                alt="Jornada Jurídica Brasília" 
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-contain object-center drop-shadow-sm scale-[1.06] transform" 
+              />
             </div>
-            <span className="text-[10px] sm:text-xs font-black uppercase tracking-widest text-[#083904] bg-white/95 px-3 py-1 rounded-full shadow-xs">
+          </div>
+
+          {/* DESKTOP ONLY: Central Transparent Identity Logo - Scaled by 160% (+60%) as requested */}
+          <div className="hidden sm:flex absolute inset-0 z-2 items-center justify-center pointer-events-none overflow-hidden">
+            <img 
+              src="https://raw.githubusercontent.com/easybyzcreator/imagens/cec06ab3f042f632d43c9b429d4382d5fc41a5d9/jornada%20brasilia%20fundo%20transp.png" 
+              alt="Jornada Jurídica Brasília" 
+              referrerPolicy="no-referrer"
+              className="w-full h-full max-h-[90%] object-contain object-center drop-shadow-sm scale-[1.60] transform" 
+            />
+          </div>
+
+          {/* Top Tag & Location - Compact so it never overlaps the background artwork */}
+          <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 shrink-0">
+            <div className="bg-[#083904] text-white font-bold px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-lg sm:rounded-xl shadow-md flex items-center gap-1.5 border border-emerald-600/40">
+              <span className="text-[9px] sm:text-[11px] uppercase tracking-wider font-extrabold text-[#f59532]">DATA DA VIAGEM:</span>
+              <span className="text-[10px] sm:text-xs md:text-sm font-black text-amber-300">{slide.badge || '12 a 15 de setembro'}</span>
+            </div>
+            <span className="text-[10px] sm:text-xs font-black uppercase tracking-widest text-[#083904] bg-white/95 px-3 py-1 rounded-full shadow-xs border border-slate-200">
               Brasília – DF
             </span>
           </div>
 
-          {/* Center Titles */}
-          <div className="relative z-10 max-w-3xl my-auto py-2 sm:py-4">
-            <h1 className="text-3xl sm:text-4xl md:text-6xl font-black tracking-tight text-white leading-tight drop-shadow-lg">
-              Tour Jurídico <br />
-              <span className="text-amber-200">em Brasília.</span>
-            </h1>
+          {/* Center spacer leaving the central logo artwork fully unobstructed */}
+          <div className="relative z-10 flex-1" />
 
-            <div className="mt-4 sm:mt-6 flex items-center gap-3 sm:gap-4 bg-[#083904]/90 backdrop-blur-xs p-3 sm:p-4 rounded-xl sm:rounded-2xl border border-emerald-500/40 max-w-xl shadow-2xl">
-              <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-lg sm:rounded-xl bg-white/10 border border-[#f59532]/60 flex items-center justify-center shrink-0">
-                <Scale className="w-5 h-5 sm:w-6 sm:h-6 text-[#f59532]" />
+          {/* Bottom Row: Logos enclosed in matching green tag on the left, Imersão Acadêmica on the right */}
+          <div className="relative z-10 flex flex-wrap items-end justify-between gap-3 pt-2 shrink-0">
+            {/* Logos in a matching green background tag */}
+            <div className="bg-[#083904] px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl sm:rounded-2xl border border-emerald-500/40 shadow-lg flex items-center gap-3 sm:gap-4 shrink-0">
+              <div className="transition-transform hover:scale-105">
+                <UniversoLudicoLogo className="h-7 sm:h-9 md:h-10 drop-shadow-sm" />
               </div>
-              <div>
-                <span className="text-sm sm:text-lg font-bold text-white block">Imersão Acadêmica</span>
-                <span className="text-xs sm:text-sm font-medium text-amber-100">{slide.subtitle}</span>
+              <div className="h-5 sm:h-6 w-px bg-white/20" />
+              <div className="transition-transform hover:scale-105">
+                <PatiTourLogo className="h-6 sm:h-8 md:h-9 drop-shadow-sm" />
               </div>
             </div>
-          </div>
 
-          {/* Footer Logos: Both Universo Lúdico and Pati Tour on the bottom left side */}
-          <div className="relative z-10 flex items-center justify-between pt-3 sm:pt-4 border-t border-white/20">
-            <div className="flex items-center gap-4 sm:gap-6 h-12 sm:h-16 md:h-20">
-              <div className="transition-transform hover:scale-105">
-                <UniversoLudicoLogo className="h-10 sm:h-14 md:h-18 drop-shadow-xl" />
+            {/* Imersão Acadêmica tag in the bottom-right corner */}
+            <div className="bg-[#083904] text-white p-2 sm:p-2.5 px-3 sm:px-4 rounded-xl sm:rounded-2xl border border-emerald-500/40 shadow-lg flex items-center gap-2 sm:gap-3 max-w-xs sm:max-w-sm shrink-0">
+              <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-white/10 border border-[#f59532]/60 flex items-center justify-center shrink-0">
+                <Scale className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#f59532]" />
               </div>
-              <div className="transition-transform hover:scale-105">
-                <PatiTourLogo className="h-9 sm:h-12 md:h-16 drop-shadow-xl" />
+              <div>
+                <span className="text-xs sm:text-sm font-bold text-white block leading-tight">Imersão Acadêmica</span>
+                <span className="text-[10px] sm:text-[11px] font-medium text-amber-100 block leading-tight">{slide.subtitle}</span>
               </div>
             </div>
           </div>
@@ -255,7 +261,7 @@ function renderSlideContent(
               {/* Photo 1: Congresso Nacional */}
               <div className="relative h-24 sm:h-28 md:h-32 rounded-xl sm:rounded-2xl overflow-hidden shadow-md group">
                 <img 
-                  src="https://i.ibb.co/96zqmSG/bsb.png" 
+                  src="https://raw.githubusercontent.com/easybyzcreator/imagens/7695f8348fd3705d57b106f8eed779cf16e9fa56/congresso%20bsb.jpg" 
                   alt="Congresso Nacional e Esplanada" 
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
@@ -268,7 +274,7 @@ function renderSlideContent(
               {/* Photo 2: Supremo Tribunal Federal e TSE */}
               <div className="relative h-24 sm:h-28 md:h-32 rounded-xl sm:rounded-2xl overflow-hidden shadow-md group">
                 <img 
-                  src="https://i.ibb.co/W4Xttw8k/patitour-email-18.png" 
+                  src="https://raw.githubusercontent.com/easybyzcreator/imagens/7695f8348fd3705d57b106f8eed779cf16e9fa56/supremo%20tribunal%20federal%20bsb.jpg" 
                   alt="Supremo Tribunal Federal e TSE" 
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
@@ -280,14 +286,10 @@ function renderSlideContent(
             </div>
           </div>
 
-          <div className="flex justify-between items-center pt-2 border-t border-slate-100 text-[11px] sm:text-xs">
-            <span className="text-slate-400 font-medium">Turma Acadêmica de Direito</span>
-            <span className="text-[#083904] font-semibold">Tour Jurídico Brasília</span>
-          </div>
         </div>
       );
 
-    // SLIDE 3: FOTO REAL TURMA STJ / STF (Restaurado conforme Imagem 2)
+    // SLIDE 3: FOTO REAL TURMA STJ / STF (Flavio Dino)
     case 'stj_photo':
       return (
         <div className="relative w-full h-full bg-white flex flex-col justify-between p-3.5 sm:p-6 md:p-8 overflow-y-auto md:overflow-hidden">
@@ -306,13 +308,10 @@ function renderSlideContent(
           {/* Group Real Photo - Full clear view of students */}
           <div className="relative flex-1 min-h-[190px] sm:min-h-[280px] md:min-h-0 my-2 sm:my-2.5 rounded-2xl overflow-hidden border-2 border-slate-200 shadow-lg bg-slate-900 flex items-center justify-center">
             <img 
-              src="/stj_turma_hd.jpg" 
-              alt="Turma de Direito no Supremo Tribunal Federal" 
+              src="https://raw.githubusercontent.com/easybyzcreator/imagens/7695f8348fd3705d57b106f8eed779cf16e9fa56/flavio%20dino%20bsb.jpeg" 
+              alt="Turma de Direito com Ministro Flávio Dino no Supremo Tribunal Federal" 
+              referrerPolicy="no-referrer"
               className="w-full h-full object-cover object-[center_55%] transition-transform duration-300 hover:scale-101"
-              style={{ imageRendering: 'auto' }}
-              onError={(e) => {
-                (e.target as HTMLImageElement).src = '/stj_turma.jpg';
-              }}
             />
           </div>
 
@@ -336,7 +335,7 @@ function renderSlideContent(
         </div>
       );
 
-    // SLIDE 4: POR QUE BRASÍLIA FAZ SENTIDO (Restaurado conforme Imagem 2)
+    // SLIDE 4: POR QUE BRASÍLIA FAZ SENTIDO (STF)
     case 'why_brasilia':
       return (
         <div className="relative w-full h-full bg-white p-4 sm:p-6 md:p-8 flex flex-col justify-between overflow-y-auto md:overflow-hidden">
@@ -367,12 +366,12 @@ function renderSlideContent(
           {/* Bottom Section: Full Horizontal Photo Container with Badge */}
           <div className="relative w-full h-44 sm:h-56 md:h-64 rounded-xl sm:rounded-2xl overflow-hidden shadow-lg border-2 border-slate-200 bg-slate-900 flex items-center justify-center group">
             <img 
-              src="/stf_plenario_hd.jpg" 
+              src="https://raw.githubusercontent.com/easybyzcreator/imagens/7695f8348fd3705d57b106f8eed779cf16e9fa56/stf%20bsb.jpeg" 
               alt="STF e Tribunais Superiores - Supremo Tribunal Federal" 
-              className="w-full h-full object-cover object-[center_35%] transition-transform duration-500 group-hover:scale-101"
-              style={{ imageRendering: 'auto' }}
+              referrerPolicy="no-referrer"
+              className="w-full h-full object-cover object-[center_52%] transition-transform duration-500 group-hover:scale-101"
             />
-            <div className="absolute inset-0 bg-linear-to-t from-black/85 via-black/20 to-transparent flex items-end justify-between p-3 sm:p-4 z-10">
+            <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/15 to-transparent flex items-end justify-between p-3 sm:p-4 z-10">
               <div>
                 <span className="inline-block bg-[#f59532] text-slate-950 text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full mb-1 shadow-xs">
                   Imersão Prática
@@ -423,12 +422,6 @@ function renderSlideContent(
             })}
           </div>
 
-          <div className="flex items-center justify-between pt-2 text-[11px] sm:text-xs text-slate-500 border-t border-slate-200">
-            <span>Viagem Pedagógica e Acadêmica - Imersão Prática</span>
-            <div className="flex gap-4">
-              <PatiTourLogo className="h-5 sm:h-6" />
-            </div>
-          </div>
         </div>
       );
 
@@ -496,19 +489,19 @@ function renderSlideContent(
             <span className="text-xs font-bold text-[#083904] bg-[#083904]/10 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl">4 Dias / 3 Noites</span>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 md:gap-6 my-auto py-2">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5 md:gap-6 w-full my-auto py-2">
             {/* DIA 1 - Congresso Nacional */}
             <div className="bg-white p-3.5 sm:p-4 md:p-5 rounded-2xl sm:rounded-3xl border border-slate-200 shadow-sm flex flex-col justify-between hover:border-[#f59532] transition-colors group">
               <div>
-                <span className="bg-[#083904] text-white font-extrabold text-[10px] sm:text-xs px-2.5 sm:px-3 py-1 rounded-full inline-block mb-2 sm:mb-3">
+                <span className="bg-[#083904] text-white font-extrabold text-[10px] sm:text-xs px-3 py-1 rounded-full inline-block mb-2 sm:mb-3">
                   Dia 1
                 </span>
                 <div className="h-24 sm:h-28 md:h-32 rounded-xl sm:rounded-2xl overflow-hidden shadow-md relative mb-2 sm:mb-3">
                   <img 
-                    src="https://i.ibb.co/96zqmSG/bsb.png" 
+                    src="https://raw.githubusercontent.com/easybyzcreator/imagens/7695f8348fd3705d57b106f8eed779cf16e9fa56/congresso%20bsb.jpg" 
                     alt="Congresso Nacional" 
                     referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                    className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105" 
                   />
                   <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/10 to-transparent flex items-end p-2 sm:p-2.5">
                     <span className="text-[11px] sm:text-xs font-bold text-white">Congresso Nacional</span>
@@ -520,18 +513,18 @@ function renderSlideContent(
               </div>
             </div>
 
-            {/* DIA 2 - Palácio Itamaraty / Catedral */}
+            {/* DIA 2 - Catedral Metropolitana */}
             <div className="bg-white p-3.5 sm:p-4 md:p-5 rounded-2xl sm:rounded-3xl border border-slate-200 shadow-sm flex flex-col justify-between hover:border-[#f59532] transition-colors group">
               <div>
-                <span className="bg-[#083904] text-white font-extrabold text-[10px] sm:text-xs px-2.5 sm:px-3 py-1 rounded-full inline-block mb-2 sm:mb-3">
+                <span className="bg-[#083904] text-white font-extrabold text-[10px] sm:text-xs px-3 py-1 rounded-full inline-block mb-2 sm:mb-3">
                   Dia 2
                 </span>
                 <div className="h-24 sm:h-28 md:h-32 rounded-xl sm:rounded-2xl overflow-hidden shadow-md relative mb-2 sm:mb-3">
                   <img 
-                    src="https://i.ibb.co/W4GwcP9F/Capa-para-facebook-frase-motivacional-minimalista-preto-e-branco-14.png" 
+                    src="https://raw.githubusercontent.com/easybyzcreator/imagens/7695f8348fd3705d57b106f8eed779cf16e9fa56/catedral%20bsb.jpg" 
                     alt="Catedral Metropolitana" 
                     referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                    className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105" 
                   />
                   <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/10 to-transparent flex items-end p-2 sm:p-2.5">
                     <span className="text-[11px] sm:text-xs font-bold text-white">Catedral Metropolitana</span>
@@ -546,15 +539,15 @@ function renderSlideContent(
             {/* DIA 3 - Conselho Federal da OAB */}
             <div className="bg-white p-3.5 sm:p-4 md:p-5 rounded-2xl sm:rounded-3xl border border-slate-200 shadow-sm flex flex-col justify-between hover:border-[#f59532] transition-colors group">
               <div>
-                <span className="bg-[#083904] text-white font-extrabold text-[10px] sm:text-xs px-2.5 sm:px-3 py-1 rounded-full inline-block mb-2 sm:mb-3">
+                <span className="bg-[#083904] text-white font-extrabold text-[10px] sm:text-xs px-3 py-1 rounded-full inline-block mb-2 sm:mb-3">
                   Dia 3
                 </span>
                 <div className="h-24 sm:h-28 md:h-32 rounded-xl sm:rounded-2xl overflow-hidden shadow-md relative mb-2 sm:mb-3">
                   <img 
-                    src="https://i.ibb.co/39myYhkG/Capa-para-facebook-frase-motivacional-minimalista-preto-e-branco-15.png" 
+                    src="https://raw.githubusercontent.com/easybyzcreator/imagens/7695f8348fd3705d57b106f8eed779cf16e9fa56/oab%20bsb.png" 
                     alt="Conselho Federal da OAB" 
                     referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                    className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105" 
                   />
                   <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/10 to-transparent flex items-end p-2 sm:p-2.5">
                     <span className="text-[11px] sm:text-xs font-bold text-white">Conselho Federal da OAB</span>
@@ -566,11 +559,6 @@ function renderSlideContent(
               </div>
             </div>
           </div>
-
-          <div className="flex items-center justify-between text-[11px] sm:text-xs text-slate-400 pt-2 border-t border-slate-200">
-            <span>Roteiro Pedagógico Exclusivo de Direito</span>
-            <span className="text-[#083904] font-semibold">Brasília – DF</span>
-          </div>
         </div>
       );
 
@@ -581,8 +569,8 @@ function renderSlideContent(
           {/* Header */}
           <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
             <div className="flex items-center gap-2.5 sm:gap-4">
-              <span className="bg-[#083904] text-white font-black text-xs sm:text-sm px-3 sm:px-4 py-1 sm:py-1.5 rounded-xl sm:rounded-2xl shadow-xs">
-                Dia {Number(slide.dayNumber)}
+              <span className="bg-[#083904] text-white font-black text-xs sm:text-sm px-3.5 sm:px-4 py-1 sm:py-1.5 rounded-full shadow-xs shrink-0">
+                {slide.dayLabel || `Dia ${Number(slide.dayNumber)}`}
               </span>
               <h2 className="text-xl sm:text-2xl md:text-3xl font-black text-slate-900 tracking-tight">
                 {slide.title}
@@ -594,7 +582,7 @@ function renderSlideContent(
           {/* Body Columns */}
           <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6 my-auto items-start py-2">
             {/* Left Main Itinerary */}
-            <div className={`space-y-2.5 sm:space-y-3 ${slide.options && slide.options.length > 0 ? 'col-span-1 md:col-span-7' : 'col-span-1 md:col-span-12 max-w-4xl'}`}>
+            <div className={`${(slide.bullets?.length ?? 0) > 6 ? 'space-y-1.5 sm:space-y-2' : 'space-y-2.5 sm:space-y-3'} ${slide.options && slide.options.length > 0 ? 'col-span-1 md:col-span-7' : 'col-span-1 md:col-span-12 max-w-4xl'}`}>
               {slide.bullets?.map((b, idx) => (
                 <div key={idx} className="flex items-start gap-2.5 text-slate-700 text-xs sm:text-sm leading-relaxed">
                   <div className="w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-[#f59532] shrink-0 mt-1.5"></div>
@@ -621,10 +609,6 @@ function renderSlideContent(
             )}
           </div>
 
-          <div className="flex items-center justify-between text-[11px] sm:text-xs text-slate-400 pt-2 border-t border-slate-100">
-            <span>Roteiro Pedagógico Exclusivo de Direito</span>
-            <span className="text-[#083904] font-semibold">Brasília – DF</span>
-          </div>
         </div>
       );
 
@@ -723,13 +707,6 @@ function renderSlideContent(
             </div>
           </div>
 
-          <div className="flex items-center justify-between text-[11px] sm:text-xs text-slate-400 pt-2 border-t border-slate-100">
-            <span>Roteiro Pedagógico Exclusivo de Direito</span>
-            <div className="flex gap-4 items-center">
-              <UniversoLudicoLogo className="h-5" />
-              <PatiTourLogo className="h-5" />
-            </div>
-          </div>
         </div>
       );
 
@@ -779,9 +756,8 @@ function renderSlideContent(
             </div>
           </div>
 
-          <div className="flex items-center justify-between text-[11px] sm:text-xs text-slate-400 pt-2 border-t border-slate-100">
-            <span>Relação Transparente de Serviços</span>
-            <PatiTourLogo className="h-5 sm:h-6" />
+          <div className="flex items-center text-[11px] sm:text-xs text-slate-400 pt-2 border-t border-slate-100">
+            <span className="font-medium">Relação Transparente de Serviços</span>
           </div>
         </div>
       );
@@ -810,7 +786,7 @@ function renderSlideContent(
           <div className="relative flex-1 min-h-[220px] sm:min-h-[240px] md:min-h-0 my-2.5 sm:my-3 grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3">
             <div className="relative h-48 sm:h-full rounded-xl sm:rounded-2xl overflow-hidden border-2 border-slate-200 shadow-md group">
               <img 
-                src="https://i.ibb.co/WvWk9nSG/Whats-App-Image-2026-09-17-at-2-57-55-PM.jpg" 
+                src="https://raw.githubusercontent.com/easybyzcreator/imagens/7695f8348fd3705d57b106f8eed779cf16e9fa56/WhatsApp%20Image%202026-09-17%20at%202.57.55%20PM.jpeg" 
                 alt="Bay Park Flat Hotel - Quarto" 
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
@@ -818,7 +794,7 @@ function renderSlideContent(
             </div>
             <div className="relative h-48 sm:h-full rounded-xl sm:rounded-2xl overflow-hidden border-2 border-slate-200 shadow-md group">
               <img 
-                src="https://i.ibb.co/MD42xxvR/Whats-App-Image-2026-09-17-at-2-58-05-PM.jpg" 
+                src="https://raw.githubusercontent.com/easybyzcreator/imagens/7695f8348fd3705d57b106f8eed779cf16e9fa56/WhatsApp%20Image%202026-09-17%20at%202.58.05%20PM.jpeg" 
                 alt="Bay Park Flat Hotel - Flat e Sala" 
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
@@ -826,7 +802,7 @@ function renderSlideContent(
             </div>
             <div className="relative h-48 sm:h-full rounded-xl sm:rounded-2xl overflow-hidden border-2 border-slate-200 shadow-md group">
               <img 
-                src="https://i.ibb.co/SXvJxL5x/Whats-App-Image-2026-09-17-at-2-58-19-PM.jpg" 
+                src="https://raw.githubusercontent.com/easybyzcreator/imagens/7695f8348fd3705d57b106f8eed779cf16e9fa56/WhatsApp%20Image%202026-09-17%20at%202.58.19%20PM.jpeg" 
                 alt="Bay Park Flat Hotel - Lazer e Área Externa" 
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
@@ -848,7 +824,7 @@ function renderSlideContent(
               </div>
             </div>
             <span className="text-[10px] sm:text-[11px] font-bold text-[#f59532] bg-emerald-950/80 px-2.5 sm:px-3 py-1 rounded-lg border border-emerald-700/50 shrink-0 self-start sm:self-auto">
-              Café da manhã incluso nos dias 2 e 3
+              café da manhã incluso (12 e 13 de abril)
             </span>
           </div>
         </div>
@@ -934,7 +910,7 @@ function renderSlideContent(
               {/* Action Link Button */}
               <div className="pt-1">
                 <a
-                  href="https://guiadebolso-estaciodesa-bsb.vercel.app/"
+                  href="https://appjornadajuridicabsbsimulacao.vercel.app/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full bg-[#083904] hover:bg-[#0b4d06] text-[#f59532] hover:text-white font-black py-2.5 sm:py-3 px-4 rounded-xl sm:rounded-2xl flex items-center justify-center gap-2 text-xs sm:text-sm shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5 cursor-pointer border border-emerald-600/40"
@@ -957,7 +933,7 @@ function renderSlideContent(
                 {/* Screenshot inside Phone */}
                 <div className="relative w-full aspect-[9/18.5] rounded-[24px] sm:rounded-[30px] overflow-hidden bg-slate-900 border border-slate-800">
                   <img 
-                    src="https://i.ibb.co/BHBZTzG8/Whats-App-Image-2026-09-02-at-11-01-24-AM.jpg" 
+                    src="https://raw.githubusercontent.com/easybyzcreator/imagens/7695f8348fd3705d57b106f8eed779cf16e9fa56/capa%20app%20bsb.jpeg" 
                     alt="Modelo do App Guia de Bolso" 
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover object-top"
@@ -972,10 +948,6 @@ function renderSlideContent(
             </div>
           </div>
 
-          <div className="flex items-center justify-between text-[10px] sm:text-[11px] text-slate-400 pt-2 border-t border-slate-100">
-            <span>Tecnologia & Acompanhamento em Tempo Real</span>
-            <span className="text-[#083904] font-semibold">Tour Jurídico Brasília • 2026</span>
-          </div>
         </div>
       );
 
@@ -987,8 +959,8 @@ function renderSlideContent(
             {/* Left Image */}
             <div className="col-span-1 md:col-span-5 h-44 sm:h-56 md:h-full rounded-2xl sm:rounded-3xl overflow-hidden shadow-lg border border-slate-200 group">
               <img 
-                src="https://i.ibb.co/d4g7knWp/IMG-20260820-WA0043.jpg" 
-                alt="Formação Jurídica & Cidadania" 
+                src="https://raw.githubusercontent.com/easybyzcreator/imagens/7695f8348fd3705d57b106f8eed779cf16e9fa56/externa%20stf%20bsb.jpeg" 
+                alt="Formação Jurídica & Cidadania no STF" 
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
               />
@@ -1030,32 +1002,32 @@ function renderSlideContent(
 
           <div className="grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4 md:gap-6 my-auto items-center py-1 sm:py-2">
             {/* Left Conditions */}
-            <div className="col-span-1 md:col-span-7 space-y-2.5 sm:space-y-3">
+            <div className="col-span-1 md:col-span-6 space-y-2 sm:space-y-2.5">
               <div className="flex items-center gap-2.5 sm:gap-3">
-                <div className="bg-[#f59532]/20 text-[#083904] p-2 rounded-xl sm:rounded-2xl shrink-0">
+                <div className="bg-[#f59532]/20 text-[#083904] p-1.5 sm:p-2 rounded-xl sm:rounded-2xl shrink-0">
                   <Calendar className="w-5 h-5 sm:w-6 sm:h-6 text-[#f59532]" />
                 </div>
                 <div>
                   <span className="text-[10px] sm:text-xs text-slate-500 font-semibold block">Período de Adesão</span>
-                  <span className="text-base sm:text-xl font-black text-slate-900">a definir</span>
+                  <span className="text-sm sm:text-lg font-black text-slate-900">a definir</span>
                 </div>
               </div>
 
-              <div className="bg-[#f59532]/10 p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl border border-[#f59532]/30">
+              <div className="bg-[#f59532]/10 p-2 sm:p-2.5 rounded-xl border border-[#f59532]/30">
                 <span className="text-[10px] sm:text-xs font-bold text-[#083904] uppercase block mb-0.5">Parcelamento facilitado</span>
-                <span className="text-xs sm:text-base font-black text-slate-900">à vista ou em até 12x sem juros no cartão de crédito</span>
+                <span className="text-xs sm:text-sm font-black text-slate-900">à vista ou em até 12x sem juros no cartão de crédito</span>
               </div>
 
               {/* Campo de Observação solicitado */}
-              <div className="bg-amber-50 p-2.5 sm:p-3 rounded-xl sm:rounded-2xl border border-amber-300 text-amber-950 text-[11px] sm:text-xs font-semibold leading-relaxed">
+              <div className="bg-amber-50 p-2 sm:p-2.5 rounded-xl border border-amber-300 text-amber-950 text-[10px] sm:text-[11px] font-semibold leading-relaxed">
                 <strong>Obs:</strong> valores prévios, somente para apresentação desse orçamento inicial e análise para aprovação do roteiro.
               </div>
 
-              <div className="text-[11px] sm:text-xs text-slate-600 space-y-1.5 leading-relaxed bg-slate-50 p-2.5 sm:p-3 rounded-xl sm:rounded-2xl border border-slate-200">
+              <div className="text-[10px] sm:text-[11px] text-slate-600 space-y-1 leading-relaxed bg-slate-50 p-2 sm:p-2.5 rounded-xl border border-slate-200">
                 <p className="font-medium text-slate-800">
                   A viagem será realizada em parceria entre PatiTour e Universo Lúdico, com a UNIFIO. Orientações práticas, finais e dados de embarque serão compartilhados oportunamente com os participantes confirmados.
                 </p>
-                <div className="pt-1.5 border-t border-slate-200/80 text-[10px] sm:text-[11px] text-slate-500 space-y-0.5">
+                <div className="pt-1 border-t border-slate-200/80 text-[9px] sm:text-[10px] text-slate-500 space-y-0.5">
                   <p>• A programação poderá sofrer ajustes de horário, ordem de visitas ou logística, de acordo com confirmações institucionais e necessidades do grupo.</p>
                   <p>• Algumas atividades dependem de confirmação formal dos órgãos visitados e podem ser adaptadas sem prejuízo do sentido acadêmico da proposta.</p>
                 </div>
@@ -1063,37 +1035,37 @@ function renderSlideContent(
             </div>
 
             {/* Right Pricing Cards */}
-            <div className="col-span-1 md:col-span-5 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 gap-2 sm:gap-2.5">
+            <div className="col-span-1 md:col-span-6 space-y-3">
               {/* Card 1: Taxa de Inscrição */}
-              <div className="bg-[#083904] text-white p-3 sm:p-3.5 rounded-2xl shadow-md border border-emerald-700/40">
+              <div className="bg-[#083904] text-white p-3 sm:p-3.5 rounded-xl sm:rounded-2xl shadow-xs border border-emerald-700/40">
                 <div className="flex items-center justify-between">
                   <span className="text-[10px] sm:text-xs uppercase font-bold tracking-wider text-emerald-200 block">Taxa de inscrição</span>
-                  <span className="text-[10px] sm:text-xs bg-emerald-900/80 text-emerald-200 px-2 py-0.5 rounded-md font-semibold">à vista no Pix</span>
+                  <span className="text-[9px] sm:text-[10px] bg-emerald-900/80 text-emerald-200 px-2 py-0.5 rounded-md font-semibold">à vista no Pix</span>
                 </div>
-                <span className="text-xl sm:text-2xl font-black text-[#f59532] block mt-0.5">R$ 150,00</span>
+                <span className="text-xl sm:text-2xl font-black text-[#f59532] block mt-1">R$ 150,00</span>
               </div>
 
-              {/* Quadro: Transporte de Ônibus */}
-              <div className="bg-[#f59532] text-slate-950 p-3.5 sm:p-4 rounded-2xl shadow-md border border-[#e28322]">
+              {/* Box Laranja: DE ÔNIBUS */}
+              <div className="bg-[#f59532] text-slate-950 p-3 sm:p-4 rounded-xl sm:rounded-2xl shadow-xs border border-[#e28322]">
                 <div className="flex items-center justify-between mb-1">
-                  <span className="text-[10px] sm:text-xs uppercase font-bold tracking-wider text-amber-950">VALOR INDIVIDUAL</span>
-                  <span className="text-[10px] sm:text-[11px] font-black uppercase tracking-wider bg-amber-950/20 text-slate-950 px-2.5 py-0.5 rounded-md">de ÔNIBUS</span>
+                  <span className="text-[10px] sm:text-xs uppercase font-black tracking-wider text-amber-950">VALOR INDIVIDUAL</span>
+                  <span className="text-[9px] sm:text-[10px] font-black uppercase tracking-wider bg-amber-950/20 text-slate-950 px-2 py-0.5 rounded-md">DE ÔNIBUS</span>
                 </div>
                 <span className="text-2xl sm:text-3xl font-black text-slate-950 block tracking-tight">12x R$ 287,00</span>
-                <div className="mt-2 space-y-1 text-[11px] sm:text-xs font-semibold text-slate-950 border-t border-amber-600/30 pt-2 leading-snug">
-                  <div className="font-bold flex items-center gap-1 text-slate-950">
+                <div className="mt-1.5 space-y-0.5 text-[11px] sm:text-xs font-semibold text-slate-950 border-t border-amber-600/30 pt-1.5 leading-tight">
+                  <div className="font-bold flex items-center gap-1">
                     <span>🚌 saída domingo ao final da tarde</span>
                   </div>
                   <div className="text-slate-900 font-bold">4 dias / 3 noites / 3 dias de atividades</div>
-                  <div className="text-amber-950 font-medium">Início das atividades com o grupo descansado</div>
+                  <div className="text-slate-900 font-medium">Início das atividades com o grupo descansado</div>
                 </div>
               </div>
             </div>
           </div>
 
           <div className="flex items-center justify-between text-[10px] sm:text-xs text-slate-400 pt-1.5 border-t border-slate-100">
-            <span>Adesão oficial da turma acadêmica UNIFIO</span>
-            <span>Vagas restritas por ordem de confirmação</span>
+            <span className="font-medium">Adesão oficial da turma acadêmica UNIFIO</span>
+            <span className="font-medium">Vagas restritas por ordem de confirmação</span>
           </div>
         </div>
       );
@@ -1109,9 +1081,9 @@ function renderSlideContent(
               </h2>
               <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 mt-1">
                 <span className="text-[10px] sm:text-xs font-bold text-[#083904] bg-emerald-100/90 border border-emerald-300/60 px-2.5 py-0.5 rounded-full whitespace-nowrap">
-                  📅 DATA DA VIAGEM: <strong>a definir</strong>
+                  📅 DATA DA VIAGEM: <strong>12 a 15 de setembro</strong>
                 </span>
-                <span className="text-[10px] sm:text-xs font-black text-[#083904] bg-emerald-100/90 border border-emerald-300/60 px-2.5 py-0.5 rounded-full whitespace-nowrap">
+                <span className="text-[10px] sm:text-xs font-bold text-[#083904] bg-emerald-100/90 border border-emerald-300/60 px-2.5 py-0.5 rounded-full whitespace-nowrap">
                   4 dias / 3 noites
                 </span>
               </div>
@@ -1183,9 +1155,8 @@ function renderSlideContent(
             </div>
           </div>
 
-          <div className="flex items-center justify-between text-[10px] sm:text-xs text-slate-400 pt-1.5 border-t border-slate-100">
-            <span>Viagem Acadêmica Oficial de Direito</span>
-            <PatiTourLogo className="h-5 sm:h-6" />
+          <div className="flex items-center text-[10px] sm:text-xs text-slate-400 pt-1.5 border-t border-slate-100">
+            <span className="font-medium">Viagem Acadêmica Oficial de Direito</span>
           </div>
         </div>
       );
@@ -1204,46 +1175,17 @@ function renderSlideContent(
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6 my-auto items-stretch py-2">
-            {/* Steps & Code */}
-            <div className="col-span-1 md:col-span-7 flex flex-col justify-between space-y-2.5 sm:space-y-3">
-              {/* Código XXXXXX */}
-              <div className="bg-[#083904] text-white px-4 sm:px-6 py-2.5 sm:py-3.5 rounded-xl sm:rounded-2xl shadow-md flex items-center justify-between gap-3 border border-emerald-700/40">
-                <span className="text-xs sm:text-sm md:text-base font-bold text-emerald-200 tracking-wide uppercase">
-                  Código da Viagem
-                </span>
-                <span className="text-xl sm:text-2xl md:text-3xl font-black tracking-widest text-[#f59532]">
-                  XXXXXX
-                </span>
-              </div>
-
-              {/* 4 Passos Solicitados */}
-              <div className="space-y-1.5 sm:space-y-2 text-xs sm:text-sm text-slate-700 bg-slate-50 p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl border border-slate-200">
-                <div className="flex items-start gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#083904] shrink-0 mt-0.5" />
-                  <span>você receberá um código referente ao número da viagem</span>
+            {/* Steps */}
+            <div className="col-span-1 md:col-span-7 flex flex-col justify-center space-y-3 sm:space-y-4">
+              {/* 2 Passos Solicitados */}
+              <div className="space-y-2.5 sm:space-y-3 text-xs sm:text-sm text-slate-700 bg-slate-50 p-3.5 sm:p-4 rounded-xl sm:rounded-2xl border border-slate-200">
+                <div className="flex items-start gap-2.5">
+                  <CheckCircle2 className="w-4 h-4 text-[#083904] shrink-0 mt-0.5" />
+                  <span>você receberá uma mensagem com um link</span>
                 </div>
-                <div className="flex items-start gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#083904] shrink-0 mt-0.5" />
-                  <span>
-                    acesse o site{' '}
-                    <a 
-                      href="https://www.universoludico.com.br" 
-                      target="_blank" 
-                      rel="noopener noreferrer" 
-                      className="font-bold text-[#083904] underline hover:text-[#f59532] inline-flex items-center gap-0.5"
-                    >
-                      www.universoludico.com.br
-                      <ExternalLink className="w-3 h-3 inline" />
-                    </a>
-                  </span>
-                </div>
-                <div className="flex items-start gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#083904] shrink-0 mt-0.5" />
-                  <span>entre na <strong>área do aluno</strong> e insira o código.</span>
-                </div>
-                <div className="flex items-start gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#083904] shrink-0 mt-0.5" />
-                  <span>siga as etapas até <strong>concluir a compra</strong> de forma fácil e segura!</span>
+                <div className="flex items-start gap-2.5">
+                  <CheckCircle2 className="w-4 h-4 text-[#083904] shrink-0 mt-0.5" />
+                  <span>Acesse o link, siga as etapas e faça sua inscrição completa e pagamento.</span>
                 </div>
               </div>
 
@@ -1256,26 +1198,22 @@ function renderSlideContent(
               </div>
             </div>
 
-            {/* Right Visual Image - Maria Lúcia Rodrigues */}
+            {/* Right Visual Image - Ministérios */}
             <div className="col-span-1 md:col-span-5 rounded-2xl sm:rounded-3xl overflow-hidden shadow-lg border-2 border-slate-200 bg-slate-950 group relative flex flex-col justify-end min-h-[180px] sm:min-h-[240px] md:min-h-[280px]">
               <img 
-                src="https://i.ibb.co/whXWtsWs/IMG-20260818-WA0552.jpg" 
-                alt="Maria Lúcia Rodrigues na Câmara dos Deputados" 
+                src="https://raw.githubusercontent.com/easybyzcreator/imagens/7695f8348fd3705d57b106f8eed779cf16e9fa56/bsb%20-%20ministerios.jpeg" 
+                alt="Brasília - Ministérios" 
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover object-center absolute inset-0 transition-transform duration-500 group-hover:scale-105"
               />
               <div className="relative z-10 bg-linear-to-t from-black/95 via-black/80 to-transparent p-2.5 sm:p-3.5 text-white">
                 <p className="text-[10px] sm:text-[11px] leading-snug font-medium text-slate-100 drop-shadow-sm">
-                  Visita à Comissão de Cultura da Câmara dos Deputados e conversa sobre os processos legislativos
+                  Brasília — Esplanada dos Ministérios e espaços centrais da República
                 </p>
               </div>
             </div>
           </div>
 
-          <div className="flex items-center justify-between text-[10px] sm:text-[11px] text-slate-400 pt-2 border-t border-slate-100">
-            <span>[ LGPD ] Procedimentos em conformidade com a LGPD</span>
-            <PatiTourLogo className="h-4 sm:h-5" />
-          </div>
         </div>
       );
 
@@ -1323,7 +1261,7 @@ function renderSlideContent(
                 <div className="flex items-center gap-3">
                   <div className="w-11 h-11 sm:w-14 sm:h-14 rounded-full overflow-hidden border-2 border-[#f59532] shrink-0 shadow-xs bg-slate-100 group-hover:scale-105 transition-transform">
                     <img 
-                      src="https://i.ibb.co/N28G3fQS/paulo.jpg" 
+                      src="https://raw.githubusercontent.com/easybyzcreator/imagens/7695f8348fd3705d57b106f8eed779cf16e9fa56/paulo.jpg" 
                       alt="Paulo Kroeff" 
                       referrerPolicy="no-referrer"
                       className="w-full h-full object-cover object-center"
@@ -1350,7 +1288,7 @@ function renderSlideContent(
                 <div className="flex items-center gap-3">
                   <div className="w-11 h-11 sm:w-14 sm:h-14 rounded-full overflow-hidden border-2 border-[#083904] shrink-0 shadow-xs bg-slate-100 group-hover:scale-105 transition-transform">
                     <img 
-                      src="https://i.ibb.co/1GjgTw22/patiii.jpg" 
+                      src="https://raw.githubusercontent.com/easybyzcreator/imagens/7695f8348fd3705d57b106f8eed779cf16e9fa56/patiii.jpg" 
                       alt="Pati Guimarães" 
                       referrerPolicy="no-referrer"
                       className="w-full h-full object-cover object-center"
@@ -1368,10 +1306,6 @@ function renderSlideContent(
             </div>
           </div>
 
-          <div className="flex items-center justify-between text-[10px] sm:text-[11px] text-slate-400 pt-2 border-t border-slate-100">
-            <span>Apresentação Oficial para Reunião</span>
-            <span className="text-[#083904] font-semibold">Jornada Jurídica - 2027</span>
-          </div>
         </div>
       );
 

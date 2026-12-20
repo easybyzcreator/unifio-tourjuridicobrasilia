@@ -1,6 +1,6 @@
 {
-  "name": "Tour juridico Brasília - UNIFIO",
-  "description": "Apresentação e guia interativo do Tour Jurídico em Brasília (DF) para estudantes de Direito.",
+  "name": "Jornada Juridica BSB - UNIFIO",
+  "description": "Apresentação oficial da Viagem Pedagógica e Acadêmica de Direito para Brasília - DF (UNIFIO, PatiTour e Universo Lúdico).",
   "requestFramePermissions": [],
   "majorCapabilities": [
     "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"

@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
-import { SLIDES_DATA } from './data/slidesData';
-import { SlideViewer } from './components/SlideViewer';
-import { PresenterBar } from './components/PresenterBar';
-import { EasyByzCreatorLogo, UniversoLudicoLogo, PatiTourLogo } from './components/Logos';
+import { SLIDES_DATA } from './data/slidesData.ts';
+import { SlideViewer } from './components/SlideViewer.tsx';
+import { PresenterBar } from './components/PresenterBar.tsx';
+import { EasyByzCreatorLogo, UniversoLudicoLogo, PatiTourLogo } from './components/Logos.tsx';
 import { 
   X, 
   Clock, 
@@ -212,11 +212,7 @@ export default function App() {
     >
       {/* Top Meeting Header (Hidden in clean print) */}
       <header className="px-3 sm:px-4 py-2 bg-slate-900/90 backdrop-blur-md border-b border-slate-800 flex items-center justify-between z-20 print:hidden">
-        <div className="flex items-center">
-          <span className="text-xs sm:text-sm font-black tracking-wide text-white">
-            Tour Jurídico Brasília - UNIFIO
-          </span>
-        </div>
+        <div className="flex items-center" />
 
         {/* Center: Slide Navigation Arrows (Especially prominent on mobile) */}
         <div className="flex items-center gap-1 bg-slate-800/95 border border-slate-700 px-1.5 py-1 rounded-xl shadow-xs">
@@ -270,9 +266,9 @@ export default function App() {
         </div>
       </header>
 
-      {/* Main Slide Presentation Stage */}
+      {/* Main Slide Presentation Stage (Hidden in clean print) */}
       <main 
-        className="flex-1 flex items-center justify-center p-1 sm:p-3 md:p-4 relative overflow-y-auto"
+        className="flex-1 flex items-center justify-center p-1 sm:p-3 md:p-4 relative overflow-y-auto print:hidden"
         onMouseMove={handleMouseMove}
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
@@ -467,10 +463,10 @@ export default function App() {
         </div>
       )}
 
-      {/* Hidden Print Container: Formats all 17 slides sequentially when printing / exporting to PDF */}
-      <div className="hidden print:block space-y-8 p-4">
+      {/* Dedicated Print View: Formats all 18 slides sequentially as 1 slide per page */}
+      <div className="hidden print:block print-deck w-full">
         {SLIDES_DATA.map((s) => (
-          <div key={s.id} className="page-break-after aspect-video w-full mb-8 border border-slate-300 rounded-xl overflow-hidden">
+          <div key={s.id} className="print-slide-page">
             <SlideViewer slide={s} />
           </div>
         ))}
