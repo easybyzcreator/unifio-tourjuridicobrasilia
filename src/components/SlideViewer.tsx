@@ -924,7 +924,7 @@ function renderSlideContent(
                 {/* Screenshot inside Phone */}
                 <div className="relative w-full aspect-[9/18.5] rounded-[24px] sm:rounded-[30px] overflow-hidden bg-slate-900 border border-slate-800">
                   <img 
-                    src="https://raw.githubusercontent.com/easybyzcreator/imagens/b1a07935652ac3c14c8557bcf940879972b9cfd8/capa%20app%20bsb.jpeg" 
+                    src="https://raw.githubusercontent.com/easybyzcreator/imagens/b1a07935652ac3c14c8557bcf940879972b9cfd8/capa%20app%20bsb%202027.jpg" 
                     alt="Modelo do App Guia de Bolso" 
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover object-top"
