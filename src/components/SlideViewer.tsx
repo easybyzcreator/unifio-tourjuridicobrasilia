@@ -464,12 +464,6 @@ function renderSlideContent(
                 <Maximize2 className="w-4 h-4" />
                 <span>Expandir Vídeo em Tela Cheia</span>
               </button>
-
-              <div className="bg-slate-50 p-3 rounded-xl border border-slate-200 text-slate-600">
-                <p className="text-[10px] sm:text-[11px] leading-snug">
-                  🎬 <strong>Vídeo Oficial da Viagem:</strong> Reprodução integrada diretamente no slide, com controles de reprodução, som e tela cheia.
-                </p>
-              </div>
             </div>
           </div>
         </div>
@@ -783,7 +777,7 @@ function renderSlideContent(
           </div>
 
           {/* Hotel 3 Photos Grid */}
-          <div className="relative flex-1 min-h-[220px] sm:min-h-[240px] md:min-h-0 my-2.5 sm:my-3 grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3">
+          <div className="relative sm:flex-1 sm:min-h-[240px] md:min-h-0 my-2.5 sm:my-3 grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 shrink-0 sm:shrink">
             <div className="relative h-48 sm:h-full rounded-xl sm:rounded-2xl overflow-hidden border-2 border-slate-200 shadow-md group">
               <img 
                 src="https://raw.githubusercontent.com/easybyzcreator/imagens/7695f8348fd3705d57b106f8eed779cf16e9fa56/WhatsApp%20Image%202026-09-17%20at%202.57.55%20PM.jpeg" 
@@ -811,7 +805,7 @@ function renderSlideContent(
           </div>
 
           {/* Information cleanly organized below the image */}
-          <div className="z-10 bg-[#083904] text-white p-3 sm:p-3.5 rounded-xl border border-emerald-600/40 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 shadow-md">
+          <div className="z-10 bg-[#083904] text-white p-3 sm:p-3.5 rounded-xl border border-emerald-600/40 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 shadow-md shrink-0">
             <div className="flex items-center gap-2.5 sm:gap-3">
               <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#f59532] flex items-center justify-center text-slate-950 font-black text-xs sm:text-sm shrink-0 shadow-xs">
                 🛏️
@@ -823,9 +817,6 @@ function renderSlideContent(
                 </p>
               </div>
             </div>
-            <span className="text-[10px] sm:text-[11px] font-bold text-[#f59532] bg-emerald-950/80 px-2.5 sm:px-3 py-1 rounded-lg border border-emerald-700/50 shrink-0 self-start sm:self-auto">
-              café da manhã incluso (12 e 13 de abril)
-            </span>
           </div>
         </div>
       );
@@ -933,7 +924,7 @@ function renderSlideContent(
                 {/* Screenshot inside Phone */}
                 <div className="relative w-full aspect-[9/18.5] rounded-[24px] sm:rounded-[30px] overflow-hidden bg-slate-900 border border-slate-800">
                   <img 
-                    src="https://raw.githubusercontent.com/easybyzcreator/imagens/7695f8348fd3705d57b106f8eed779cf16e9fa56/capa%20app%20bsb.jpeg" 
+                    src="https://raw.githubusercontent.com/easybyzcreator/imagens/b1a07935652ac3c14c8557bcf940879972b9cfd8/capa%20app%20bsb.jpeg" 
                     alt="Modelo do App Guia de Bolso" 
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover object-top"
@@ -1051,7 +1042,7 @@ function renderSlideContent(
                   <span className="text-[10px] sm:text-xs uppercase font-black tracking-wider text-amber-950">VALOR INDIVIDUAL</span>
                   <span className="text-[9px] sm:text-[10px] font-black uppercase tracking-wider bg-amber-950/20 text-slate-950 px-2 py-0.5 rounded-md">DE ÔNIBUS</span>
                 </div>
-                <span className="text-2xl sm:text-3xl font-black text-slate-950 block tracking-tight">12x R$ 287,00</span>
+                <span className="text-2xl sm:text-3xl font-black text-slate-950 block tracking-tight">12x R$ 295,50</span>
                 <div className="mt-1.5 space-y-0.5 text-[11px] sm:text-xs font-semibold text-slate-950 border-t border-amber-600/30 pt-1.5 leading-tight">
                   <div className="font-bold flex items-center gap-1">
                     <span>🚌 saída domingo ao final da tarde</span>

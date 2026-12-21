@@ -139,7 +139,7 @@ export const SLIDES_DATA: SlideItem[] = [
       'Traslado ida e volta Ourinhos x Brasília x Ourinhos',
       'Hospedagem no Bay Park Flat Hotel em quarto quádruplo',
       'Café da manhã nos dias 2, 3 e 4',
-      'Almoço nos dias 1, 2 e 3',
+      'Almoço nos dias 2, 3 e 4',
       'Educadores da Universo Lúdico com experiência em Brasília',
       'Guia local com Cadastur',
       'Transporte em Brasília, em ônibus rodoviário',
@@ -148,10 +148,10 @@ export const SLIDES_DATA: SlideItem[] = [
       'Story-maker'
     ],
     options: [
-      'Jantar nos dias 1 e 2',
+      'Jantar nos dias 1, 2, 3 e 4',
       'Despesas pessoais e com alimentação durante o traslado ida e volta de ônibus'
     ],
-    notes: 'Pacote completo: traslado ida e volta Ourinhos x Brasília x Ourinhos, hotel, café da manhã nos dias 2, 3 e 4, almoço nos dias 1, 2 e 3, transporte em Brasília em ônibus rodoviário, seguro e guias cadastrados.'
+    notes: 'Pacote completo: traslado ida e volta Ourinhos x Brasília x Ourinhos, hotel, café da manhã nos dias 2, 3 e 4, almoço nos dias 2, 3 e 4, transporte em Brasília em ônibus rodoviário, seguro e guias cadastrados.'
   },
   {
     id: 12,
@@ -191,7 +191,7 @@ export const SLIDES_DATA: SlideItem[] = [
     title: 'INVESTIMENTO e condições de adesão',
     category: 'Investimento',
     type: 'investment',
-    notes: 'Período de adesão: a definir. Taxa de inscrição R$ 150 à vista no Pix. Investimento de ônibus (4 dias / 3 noites / 3 dias de atividades): 12x R$ 287,00.'
+    notes: 'Período de adesão: a definir. Taxa de inscrição R$ 150 à vista no Pix. Investimento de ônibus (4 dias / 3 noites / 3 dias de atividades): 12x R$ 295,50.'
   },
   {
     id: 16,
